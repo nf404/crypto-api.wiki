@@ -30,17 +30,23 @@ Main class
 **Access:** public  
 
 * [CryptoApi](#CryptoApi)
-  * [new HasherInterface(name, options)](#new_CryptoApi.HasherInterface)
-  * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
-  * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
-  * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
-  * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
-  * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
-  * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
-  * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
+  * _instance_
+    * [.HasherInterface](#CryptoApi+HasherInterface)
+      * [new HasherInterface(name, options)](#new_CryptoApi+HasherInterface_new)
+  * _static_
+    * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
+    * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
+    * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
+    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+    * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
+    * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
+    * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
-<a name="new_CryptoApi.HasherInterface"></a>
-### new HasherInterface(name, options)
+<a name="CryptoApi+HasherInterface"></a>
+### cryptoApi.HasherInterface
+**Kind**: instance class of <code>[CryptoApi](#CryptoApi)</code>  
+<a name="new_CryptoApi+HasherInterface_new"></a>
+#### new HasherInterface(name, options)
 
 | Param | Type |
 | --- | --- |
