@@ -18,9 +18,8 @@ Main class
 **Access:** public  
 
 * [CryptoApi](#CryptoApi)
+  * [new HasherInterface(name, options)](#new_CryptoApi.HasherInterface)
   * _instance_
-    * [.HasherInterface](#CryptoApi+HasherInterface)
-      * [new CryptoApi.prototype.HasherInterface(name, options)](#new_CryptoApi+HasherInterface_new)
     * [.Hashers](#CryptoApi+Hashers)
   * _static_
     * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
@@ -28,13 +27,8 @@ Main class
     * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
     * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
-<a name="CryptoApi+HasherInterface"></a>
-### cryptoApi.HasherInterface
-HasherInterface
-
-**Kind**: instance class of <code>[CryptoApi](#CryptoApi)</code>  
-<a name="new_CryptoApi+HasherInterface_new"></a>
-#### new CryptoApi.prototype.HasherInterface(name, options)
+<a name="new_CryptoApi.HasherInterface"></a>
+### new HasherInterface(name, options)
 
 | Param | Type |
 | --- | --- |
