@@ -21,6 +21,9 @@
 <dt><a href="#Md2">Md2</a> ⇐ <code>HasherInterface</code></dt>
 <dd><p>Md2 hasher</p>
 </dd>
+<dt><a href="#Md4">Md4</a> ⇐ <code>HasherInterface</code></dt>
+<dd><p>Md4 hasher</p>
+</dd>
 </dl>
 <a name="CryptoApi"></a>
 ## CryptoApi
@@ -251,21 +254,34 @@ Md2 hasher
 **Extends:** <code>HasherInterface</code>  
 
 * [Md2](#Md2) ⇐ <code>HasherInterface</code>
-  * [.state](#Md2.state) : <code>Object</code>
-    * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-    * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
-  * [.piSubst](#Md2.piSubst) : <code>Array.&lt;number&gt;</code>
-  * [.unitSize](#Md2.unitSize) : <code>number</code>
-  * [.processBlock(block)](#Md2.processBlock)
-  * [.finalize()](#Md2.finalize)
+  * _instance_
+    * [.piSubst](#Md2+piSubst) : <code>Array.&lt;number&gt;</code>
+    * [.unitSize](#Md2+unitSize) : <code>number</code>
+  * _static_
+    * [.state](#Md2.state) : <code>Object</code>
+      * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
+      * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
+    * [.processBlock(block)](#Md2.processBlock)
+    * [.finalize()](#Md2.finalize)
 
+<a name="Md2+piSubst"></a>
+### md2.piSubst : <code>Array.&lt;number&gt;</code>
+Constants from Pi
+
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
+**Link**: https://github.com/e-sushi/MD2-S-box-creator  
+<a name="Md2+unitSize"></a>
+### md2.unitSize : <code>number</code>
+Size of unit = 1 byte
+
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
 <a name="Md2.state"></a>
 ### Md2.state : <code>Object</code>
 **Kind**: static property of <code>[Md2](#Md2)</code>  
 
-* [.state](#Md2.state) : <code>Object</code>
-  * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-  * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
+  * [.state](#Md2.state) : <code>Object</code>
+    * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
+    * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
 
 <a name="Md2.state.hash"></a>
 #### state.hash : <code>Array.&lt;number&gt;</code>
@@ -277,17 +293,6 @@ Hash state
 Checksum
 
 **Kind**: static property of <code>[state](#Md2.state)</code>  
-<a name="Md2.piSubst"></a>
-### Md2.piSubst : <code>Array.&lt;number&gt;</code>
-Constants from Pi
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
-**Link**: https://github.com/e-sushi/MD2-S-box-creator  
-<a name="Md2.unitSize"></a>
-### Md2.unitSize : <code>number</code>
-Size of unit = 1 byte
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
 <a name="Md2.processBlock"></a>
 ### Md2.processBlock(block)
 **Kind**: static method of <code>[Md2](#Md2)</code>  
@@ -299,3 +304,12 @@ Size of unit = 1 byte
 <a name="Md2.finalize"></a>
 ### Md2.finalize()
 **Kind**: static method of <code>[Md2](#Md2)</code>  
+<a name="Md4"></a>
+## Md4 ⇐ <code>HasherInterface</code>
+Md4 hasher
+
+**Kind**: global class  
+**Extends:** <code>HasherInterface</code>  
+<a name="Md4.state"></a>
+### Md4.state : <code>Object</code>
+**Kind**: static property of <code>[Md4](#Md4)</code>  
