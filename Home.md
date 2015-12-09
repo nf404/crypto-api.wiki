@@ -3,6 +3,15 @@
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
 <dd><p>Main class</p>
 </dd>
+<dt><a href="#Hashers">Hashers</a></dt>
+<dd><p>Collection of hashers</p>
+</dd>
+<dt><a href="#Encodes">Encodes</a></dt>
+<dd><p>Collection of encodes</p>
+</dd>
+<dt><a href="#Tools">Tools</a></dt>
+<dd><p>Helper with some methods</p>
+</dd>
 <dt><a href="#HashArray">HashArray</a></dt>
 <dd><p>Array of hash bytes</p>
 </dd>
@@ -19,9 +28,9 @@ Main class
 
 * [CryptoApi](#CryptoApi)
   * [new HasherInterface(name, options)](#new_CryptoApi.HasherInterface)
-  * [.Hashers](#CryptoApi.Hashers) : <code>Hashers</code>
-  * [.Encodes](#CryptoApi.Encodes) : <code>Encodes</code>
-  * [.Tools](#CryptoApi.Tools) : <code>Tools</code>
+  * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
+  * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
+  * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
   * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
   * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
   * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
@@ -36,13 +45,13 @@ Main class
 | options | <code>Object</code> | 
 
 <a name="CryptoApi.Hashers"></a>
-### CryptoApi.Hashers : <code>Hashers</code>
+### CryptoApi.Hashers : <code>[Hashers](#Hashers)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.Encodes"></a>
-### CryptoApi.Encodes : <code>Encodes</code>
+### CryptoApi.Encodes : <code>[Encodes](#Encodes)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.Tools"></a>
-### CryptoApi.Tools : <code>Tools</code>
+### CryptoApi.Tools : <code>[Tools](#Tools)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.EncodeInterface"></a>
 ### CryptoApi.EncodeInterface : <code>EncodeInterface</code>
@@ -84,6 +93,102 @@ Get new HashArray
 | --- | --- |
 | hash | <code>Array.&lt;number&gt;</code> | 
 
+<a name="Hashers"></a>
+## Hashers
+Collection of hashers
+
+**Kind**: global class  
+
+* [Hashers](#Hashers)
+  * [.hashers](#Hashers.hashers) : <code>Object</code>
+  * [.add(name, hasher)](#Hashers.add)
+  * [.add(name, options)](#Hashers.add) ⇒ <code>HasherInterface</code>
+
+<a name="Hashers.hashers"></a>
+### Hashers.hashers : <code>Object</code>
+**Kind**: static property of <code>[Hashers](#Hashers)</code>  
+<a name="Hashers.add"></a>
+### Hashers.add(name, hasher)
+**Kind**: static method of <code>[Hashers](#Hashers)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| hasher | <code>HasherInterface</code> | 
+
+<a name="Hashers.add"></a>
+### Hashers.add(name, options) ⇒ <code>HasherInterface</code>
+**Kind**: static method of <code>[Hashers](#Hashers)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="Encodes"></a>
+## Encodes
+Collection of encodes
+
+**Kind**: global class  
+
+* [Encodes](#Encodes)
+  * [.encodes](#Encodes.encodes) : <code>Object</code>
+  * [.add(name, encode)](#Encodes.add)
+  * [.get(name, hash)](#Encodes.get) ⇒ <code>EncodeInterface</code>
+
+<a name="Encodes.encodes"></a>
+### Encodes.encodes : <code>Object</code>
+**Kind**: static property of <code>[Encodes](#Encodes)</code>  
+<a name="Encodes.add"></a>
+### Encodes.add(name, encode)
+**Kind**: static method of <code>[Encodes](#Encodes)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| encode | <code>EncodeInterface</code> | 
+
+<a name="Encodes.get"></a>
+### Encodes.get(name, hash) ⇒ <code>EncodeInterface</code>
+**Kind**: static method of <code>[Encodes](#Encodes)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="Tools"></a>
+## Tools
+Helper with some methods
+
+**Kind**: global class  
+
+* [Tools](#Tools)
+  * [.rotateLeft(x, n)](#Tools.rotateLeft) ⇒ <code>number</code>
+  * [.rotateLeft(x, n)](#Tools.rotateLeft) ⇒ <code>number</code>
+
+<a name="Tools.rotateLeft"></a>
+### Tools.rotateLeft(x, n) ⇒ <code>number</code>
+Rotate x to n bits left
+
+**Kind**: static method of <code>[Tools](#Tools)</code>  
+
+| Param | Type |
+| --- | --- |
+| x | <code>number</code> | 
+| n | <code>number</code> | 
+
+<a name="Tools.rotateLeft"></a>
+### Tools.rotateLeft(x, n) ⇒ <code>number</code>
+Rotate x to n bits right
+
+**Kind**: static method of <code>[Tools](#Tools)</code>  
+
+| Param | Type |
+| --- | --- |
+| x | <code>number</code> | 
+| n | <code>number</code> | 
+
 <a name="HashArray"></a>
 ## HashArray
 Array of hash bytes
@@ -101,7 +206,7 @@ Array of hash bytes
 | Param | Type |
 | --- | --- |
 | hash | <code>Array.&lt;number&gt;</code> | 
-| Encodes | <code>Encodes</code> | 
+| Encodes | <code>[Encodes](#Encodes)</code> | 
 
 <a name="HashArray.stringify"></a>
 ### HashArray.stringify() ⇒ <code>string</code>
