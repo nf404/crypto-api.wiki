@@ -1,39 +1,15 @@
 ## Classes
 <dl>
-<dt><a href="#HashArray">HashArray</a></dt>
-<dd><p>Array of hash bytes</p>
-</dd>
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
 <dd><p>Main class</p>
+</dd>
+<dt><a href="#HashArray">HashArray</a></dt>
+<dd><p>Array of hash bytes</p>
 </dd>
 <dt><a href="#Md2">Md2</a> ⇐ <code>HasherInterface</code></dt>
 <dd><p>Md2 hasher</p>
 </dd>
 </dl>
-<a name="HashArray"></a>
-## HashArray
-Array of hash bytes
-
-**Kind**: global class  
-**Instanceof**: Array  
-
-* [HashArray](#HashArray)
-  * [new HashArray(hash, Encodes)](#new_HashArray_new)
-  * [.stringify()](#HashArray.stringify) ⇒ <code>string</code>
-
-<a name="new_HashArray_new"></a>
-### new HashArray(hash, Encodes)
-
-| Param | Type |
-| --- | --- |
-| hash | <code>Array.&lt;number&gt;</code> | 
-| Encodes | <code>Encodes</code> | 
-
-<a name="HashArray.stringify"></a>
-### HashArray.stringify() ⇒ <code>string</code>
-Stringify hash
-
-**Kind**: static method of <code>[HashArray](#HashArray)</code>  
 <a name="CryptoApi"></a>
 ## CryptoApi
 Main class
@@ -43,23 +19,34 @@ Main class
 
 * [CryptoApi](#CryptoApi)
   * _instance_
+    * [.HasherInterface](#CryptoApi+HasherInterface)
+      * [new CryptoApi.prototype.HasherInterface(name, options)](#new_CryptoApi+HasherInterface_new)
     * [.Hashers](#CryptoApi+Hashers)
   * _static_
-    * [.HasherInterface](#CryptoApi.HasherInterface) : <code>HasherInterface</code>
-    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>HasherInterface</code>
+    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
     * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
     * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
     * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
+
+<a name="CryptoApi+HasherInterface"></a>
+### cryptoApi.HasherInterface
+HasherInterface
+
+**Kind**: instance class of <code>[CryptoApi](#CryptoApi)</code>  
+<a name="new_CryptoApi+HasherInterface_new"></a>
+#### new CryptoApi.prototype.HasherInterface(name, options)
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| options | <code>Object</code> | 
 
 <a name="CryptoApi+Hashers"></a>
 ### cryptoApi.Hashers
 **Kind**: instance property of <code>[CryptoApi](#CryptoApi)</code>  
 **Instanceof**: <code>Hashers</code> Hashers  
-<a name="CryptoApi.HasherInterface"></a>
-### CryptoApi.HasherInterface : <code>HasherInterface</code>
-**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.EncodeInterface"></a>
-### CryptoApi.EncodeInterface : <code>HasherInterface</code>
+### CryptoApi.EncodeInterface : <code>EncodeInterface</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
@@ -98,6 +85,30 @@ Get new HashArray
 | --- | --- |
 | hash | <code>Array.&lt;number&gt;</code> | 
 
+<a name="HashArray"></a>
+## HashArray
+Array of hash bytes
+
+**Kind**: global class  
+**Instanceof**: <code>Array</code>  
+
+* [HashArray](#HashArray)
+  * [new HashArray(hash, Encodes)](#new_HashArray_new)
+  * [.stringify()](#HashArray.stringify) ⇒ <code>string</code>
+
+<a name="new_HashArray_new"></a>
+### new HashArray(hash, Encodes)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>Array.&lt;number&gt;</code> | 
+| Encodes | <code>Encodes</code> | 
+
+<a name="HashArray.stringify"></a>
+### HashArray.stringify() ⇒ <code>string</code>
+Stringify hash
+
+**Kind**: static method of <code>[HashArray](#HashArray)</code>  
 <a name="Md2"></a>
 ## Md2 ⇐ <code>HasherInterface</code>
 Md2 hasher
