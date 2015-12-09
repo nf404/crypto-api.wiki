@@ -219,12 +219,17 @@ Md2 hasher
 **Implements:** <code>[HasherInterface](#HasherInterface)</code>  
 
 * [Md2](#Md2)
-  * [.processBlock()](#Md2+processBlock)
-  * [.finalize()](#Md2+finalize)
+  * [.processBlock(block)](#Md2.processBlock)
+  * [.finalize()](#Md2.finalize)
 
-<a name="Md2+processBlock"></a>
-### md2.processBlock()
-**Kind**: instance method of <code>[Md2](#Md2)</code>  
-<a name="Md2+finalize"></a>
-### md2.finalize()
-**Kind**: instance method of <code>[Md2](#Md2)</code>  
+<a name="Md2.processBlock"></a>
+### Md2.processBlock(block)
+**Kind**: static method of <code>[Md2](#Md2)</code>  
+
+| Param | Type |
+| --- | --- |
+| block | <code>Array.&lt;number&gt;</code> | 
+
+<a name="Md2.finalize"></a>
+### Md2.finalize()
+**Kind**: static method of <code>[Md2](#Md2)</code>  
