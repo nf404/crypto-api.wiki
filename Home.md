@@ -169,10 +169,15 @@ Main class
 **Access:** public  
 
 * [CryptoApi](#CryptoApi)
+  * [.HasherInterface](#CryptoApi.HasherInterface)
   * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
   * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[HasherInterface](#HasherInterface)</code>
   * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
+<a name="CryptoApi.HasherInterface"></a>
+### CryptoApi.HasherInterface
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
+**Instanceof**: HasherInterface  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
 Hash message with algo
