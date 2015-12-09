@@ -177,7 +177,7 @@ Main class
 <a name="CryptoApi.HasherInterface"></a>
 ### CryptoApi.HasherInterface
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
-**Instanceof**: HasherInterface  
+**Instanceof**: <code>[HasherInterface](#HasherInterface)</code>  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
 Hash message with algo
