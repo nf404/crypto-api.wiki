@@ -19,13 +19,13 @@ Main class
 
 * [CryptoApi](#CryptoApi)
   * [new HasherInterface(name, options)](#new_CryptoApi.HasherInterface)
-  * _instance_
-    * [.Hashers](#CryptoApi+Hashers)
-  * _static_
-    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
-    * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
-    * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
-    * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
+  * [.Hashers](#CryptoApi.Hashers) : <code>Hashers</code>
+  * [.Encodes](#CryptoApi.Encodes) : <code>Encodes</code>
+  * [.Tools](#CryptoApi.Tools) : <code>Tools</code>
+  * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
+  * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
+  * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
+  * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
 <a name="new_CryptoApi.HasherInterface"></a>
 ### new HasherInterface(name, options)
@@ -35,10 +35,15 @@ Main class
 | name | <code>string</code> | 
 | options | <code>Object</code> | 
 
-<a name="CryptoApi+Hashers"></a>
-### cryptoApi.Hashers
-**Kind**: instance property of <code>[CryptoApi](#CryptoApi)</code>  
-**Instanceof**: <code>Hashers</code> Hashers  
+<a name="CryptoApi.Hashers"></a>
+### CryptoApi.Hashers : <code>Hashers</code>
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
+<a name="CryptoApi.Encodes"></a>
+### CryptoApi.Encodes : <code>Encodes</code>
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
+<a name="CryptoApi.Tools"></a>
+### CryptoApi.Tools : <code>Tools</code>
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.EncodeInterface"></a>
 ### CryptoApi.EncodeInterface : <code>EncodeInterface</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
