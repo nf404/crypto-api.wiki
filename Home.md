@@ -2,8 +2,6 @@
 <dl>
 <dt><a href="#HasherInterface">HasherInterface</a></dt>
 <dd></dd>
-<dt><a href="#EncodeInterface">EncodeInterface</a></dt>
-<dd></dd>
 <dt><a href="#HashArray">HashArray</a></dt>
 <dd><p>Array of hash bytes</p>
 </dd>
@@ -125,18 +123,6 @@ Update message
 Process ready blocks
 
 **Kind**: static method of <code>[HasherInterface](#HasherInterface)</code>  
-<a name="EncodeInterface"></a>
-## EncodeInterface
-**Kind**: global class  
-<a name="new_EncodeInterface_new"></a>
-### new EncodeInterface(hash)
-Encode HashArray
-
-
-| Param | Type |
-| --- | --- |
-| hash | <code>Array.&lt;number&gt;</code> | 
-
 <a name="HashArray"></a>
 ## HashArray
 Array of hash bytes
@@ -169,15 +155,25 @@ Main class
 **Access:** public  
 
 * [CryptoApi](#CryptoApi)
-  * [.HasherInterface](#CryptoApi.HasherInterface)
-  * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
-  * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[HasherInterface](#HasherInterface)</code>
-  * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
+  * _instance_
+    * [.Hashers](#CryptoApi+Hashers)
+  * _static_
+    * [.HasherInterface](#CryptoApi.HasherInterface) : <code>[HasherInterface](#HasherInterface)</code>
+    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>[HasherInterface](#HasherInterface)</code>
+    * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
+    * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[HasherInterface](#HasherInterface)</code>
+    * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
+<a name="CryptoApi+Hashers"></a>
+### cryptoApi.Hashers
+**Kind**: instance property of <code>[CryptoApi](#CryptoApi)</code>  
+**Instanceof**: <code>Hashers</code> Hashers  
 <a name="CryptoApi.HasherInterface"></a>
-### CryptoApi.HasherInterface
+### CryptoApi.HasherInterface : <code>[HasherInterface](#HasherInterface)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
-**Instanceof**: <code>[HasherInterface](#HasherInterface)</code>  
+<a name="CryptoApi.EncodeInterface"></a>
+### CryptoApi.EncodeInterface : <code>[HasherInterface](#HasherInterface)</code>
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
 Hash message with algo
