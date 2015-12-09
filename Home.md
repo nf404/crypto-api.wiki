@@ -1,3 +1,10 @@
+## Modules
+<dl>
+<dt><a href="#module_HEX">HEX</a> ⇒ <code>Hex</code></dt>
+<dd></dd>
+<dt><a href="#module_MD2">MD2</a> ⇒ <code>Md2</code></dt>
+<dd></dd>
+</dl>
 ## Classes
 <dl>
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
@@ -15,10 +22,45 @@
 <dt><a href="#HashArray">HashArray</a></dt>
 <dd><p>Array of hash bytes</p>
 </dd>
-<dt><a href="#Md2">Md2</a> ⇐ <code>HasherInterface</code></dt>
-<dd><p>Md2 hasher</p>
-</dd>
 </dl>
+<a name="module_HEX"></a>
+## HEX ⇒ <code>Hex</code>
+
+| Param | Type |
+| --- | --- |
+| CryptoApi | <code>[CryptoApi](#CryptoApi)</code> | 
+
+
+* [HEX](#module_HEX) ⇒ <code>Hex</code>
+  * [~Hex](#module_HEX..Hex) ⇐ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+    * [new Hex(hash)](#new_module_HEX..Hex_new)
+
+<a name="module_HEX..Hex"></a>
+### HEX~Hex ⇐ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+Hex encode
+
+**Kind**: inner class of <code>[HEX](#module_HEX)</code>  
+**Extends:** <code>[EncodeInterface](#new_EncodeInterface_new)</code>  
+<a name="new_module_HEX..Hex_new"></a>
+#### new Hex(hash)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="module_MD2"></a>
+## MD2 ⇒ <code>Md2</code>
+
+| Param | Type |
+| --- | --- |
+| CryptoApi | <code>[CryptoApi](#CryptoApi)</code> | 
+
+<a name="module_MD2..Md2"></a>
+### MD2~Md2 ⇐ <code>HasherInterface</code>
+Md2 hasher
+
+**Kind**: inner class of <code>[MD2](#module_MD2)</code>  
+**Extends:** <code>HasherInterface</code>  
 <a name="CryptoApi"></a>
 ## CryptoApi
 Main class
@@ -31,7 +73,7 @@ Main class
   * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
   * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
   * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
-  * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>EncodeInterface</code>
+  * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
   * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
   * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
   * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
@@ -54,7 +96,7 @@ Main class
 ### CryptoApi.Tools : <code>[Tools](#Tools)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.EncodeInterface"></a>
-### CryptoApi.EncodeInterface : <code>EncodeInterface</code>
+### CryptoApi.EncodeInterface : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
@@ -134,7 +176,7 @@ Collection of encodes
 * [Encodes](#Encodes)
   * [.encodes](#Encodes.encodes) : <code>Object</code>
   * [.add(name, encode)](#Encodes.add)
-  * [.get(name, hash)](#Encodes.get) ⇒ <code>EncodeInterface</code>
+  * [.get(name, hash)](#Encodes.get) ⇒ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
 
 <a name="Encodes.encodes"></a>
 ### Encodes.encodes : <code>Object</code>
@@ -146,10 +188,10 @@ Collection of encodes
 | Param | Type |
 | --- | --- |
 | name | <code>string</code> | 
-| encode | <code>EncodeInterface</code> | 
+| encode | <code>[EncodeInterface](#new_EncodeInterface_new)</code> | 
 
 <a name="Encodes.get"></a>
-### Encodes.get(name, hash) ⇒ <code>EncodeInterface</code>
+### Encodes.get(name, hash) ⇒ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
 **Kind**: static method of <code>[Encodes](#Encodes)</code>  
 
 | Param | Type |
@@ -213,59 +255,3 @@ Array of hash bytes
 Stringify hash
 
 **Kind**: static method of <code>[HashArray](#HashArray)</code>  
-<a name="Md2"></a>
-## Md2 ⇐ <code>HasherInterface</code>
-Md2 hasher
-
-**Kind**: global class  
-**Extends:** <code>HasherInterface</code>  
-
-* [Md2](#Md2) ⇐ <code>HasherInterface</code>
-  * [.state](#Md2.state) : <code>Object</code>
-    * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-    * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
-  * [.piSubst](#Md2.piSubst) : <code>Array.&lt;number&gt;</code>
-  * [.unitSize](#Md2.unitSize) : <code>number</code>
-  * [.processBlock(block)](#Md2.processBlock)
-  * [.finalize()](#Md2.finalize)
-
-<a name="Md2.state"></a>
-### Md2.state : <code>Object</code>
-**Kind**: static property of <code>[Md2](#Md2)</code>  
-
-* [.state](#Md2.state) : <code>Object</code>
-  * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-  * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
-
-<a name="Md2.state.hash"></a>
-#### state.hash : <code>Array.&lt;number&gt;</code>
-Hash state
-
-**Kind**: static property of <code>[state](#Md2.state)</code>  
-<a name="Md2.state.checksum"></a>
-#### state.checksum : <code>Array.&lt;number&gt;</code>
-Checksum
-
-**Kind**: static property of <code>[state](#Md2.state)</code>  
-<a name="Md2.piSubst"></a>
-### Md2.piSubst : <code>Array.&lt;number&gt;</code>
-Constants from Pi
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
-**Link**: https://github.com/e-sushi/MD2-S-box-creator  
-<a name="Md2.unitSize"></a>
-### Md2.unitSize : <code>number</code>
-Size of unit = 1 byte
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
-<a name="Md2.processBlock"></a>
-### Md2.processBlock(block)
-**Kind**: static method of <code>[Md2](#Md2)</code>  
-
-| Param | Type |
-| --- | --- |
-| block | <code>Array.&lt;number&gt;</code> | 
-
-<a name="Md2.finalize"></a>
-### Md2.finalize()
-**Kind**: static method of <code>[Md2](#Md2)</code>  
