@@ -29,14 +29,17 @@
 <dt><a href="#Md4">Md4</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
 <dd><p>Md4 hasher</p>
 </dd>
-</dl>
-## Members
-<dl>
-<dt><a href="#name">name</a> : <code>string</code></dt>
-<dd><p>Hasher name</p>
+<dt><a href="#Md5">Md5</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
+<dd><p>Md5 hasher</p>
 </dd>
-<dt><a href="#message">message</a> : <code>Array.&lt;number&gt;</code></dt>
-<dd><p>Message</p>
+<dt><a href="#Sha0">Sha0</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
+<dd><p>Sha0 hasher</p>
+</dd>
+<dt><a href="#Sha1">Sha1</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
+<dd><p>Sha1 hasher</p>
+</dd>
+<dt><a href="#Sha256">Sha256</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
+<dd><p>Sha256 hasher</p>
 </dd>
 </dl>
 <a name="HasherInterface"></a>
@@ -56,7 +59,7 @@
 **Kind**: instance class of <code>[HasherInterface](#HasherInterface)</code>  
 <a name="HasherInterface.processBlock"></a>
 ### HasherInterface.processBlock(block)
-Process one block
+Process ready block
 
 **Kind**: static method of <code>[HasherInterface](#HasherInterface)</code>  
 
@@ -66,9 +69,10 @@ Process one block
 
 <a name="HasherInterface.finalize"></a>
 ### HasherInterface.finalize() ⇒ <code>[HashArray](#HashArray)</code>
-Finalize hash computing
+Process last block and return hash
 
 **Kind**: static method of <code>[HasherInterface](#HasherInterface)</code>  
+**Returns**: <code>[HashArray](#HashArray)</code> - hash  
 <a name="EncodeInterface"></a>
 ## EncodeInterface
 **Kind**: global interface  
@@ -104,24 +108,12 @@ Main class
 **Access:** public  
 
 * [CryptoApi](#CryptoApi)
-  * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
-  * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
-  * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
   * [.BaseHasher](#CryptoApi.BaseHasher) : <code>[BaseHasher](#BaseHasher)</code>
   * [.BaseEncode](#CryptoApi.BaseEncode) : <code>[BaseEncode](#BaseEncode)</code>
   * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
-  * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+  * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[HasherInterface](#HasherInterface)</code>
   * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
-<a name="CryptoApi.Hashers"></a>
-### CryptoApi.Hashers : <code>[Hashers](#Hashers)</code>
-**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
-<a name="CryptoApi.Encodes"></a>
-### CryptoApi.Encodes : <code>[Encodes](#Encodes)</code>
-**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
-<a name="CryptoApi.Tools"></a>
-### CryptoApi.Tools : <code>[Tools](#Tools)</code>
-**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.BaseHasher"></a>
 ### CryptoApi.BaseHasher : <code>[BaseHasher](#BaseHasher)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
@@ -143,7 +135,7 @@ Hash message with algo
 | options | <code>Object</code> | 
 
 <a name="CryptoApi.hasher"></a>
-### CryptoApi.hasher(algo, options) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+### CryptoApi.hasher(algo, options) ⇒ <code>[HasherInterface](#HasherInterface)</code>
 Get new Hasher object
 
 **Kind**: static method of <code>[CryptoApi](#CryptoApi)</code>  
@@ -172,17 +164,16 @@ Get new HashArray
 
 * [BaseHasher](#BaseHasher)
   * [new BaseHasher(name, options)](#new_BaseHasher_new)
-  * [.length](#BaseHasher.length) : <code>number</code>
-  * [.state](#BaseHasher.state) : <code>Object</code>
-  * [.unitSize](#BaseHasher.unitSize) : <code>number</code>
-  * [.unitOrder](#BaseHasher.unitOrder) : <code>number</code>
-  * [.blockSize](#BaseHasher.blockSize) : <code>number</code>
-  * [.processBlock(block)](#BaseHasher.processBlock)
-  * [.finalize()](#BaseHasher.finalize) ⇒ <code>[HashArray](#HashArray)</code>
-  * [.getState()](#BaseHasher.getState) ⇒ <code>Object</code>
-  * [.setState(state)](#BaseHasher.setState) ⇒ <code>[BaseHasher](#BaseHasher)</code>
-  * [.update(message)](#BaseHasher.update) ⇒ <code>[BaseHasher](#BaseHasher)</code>
-  * [.process()](#BaseHasher.process)
+  * _instance_
+    * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+  * _static_
+    * [.unitSize](#BaseHasher.unitSize) : <code>number</code>
+    * [.unitOrder](#BaseHasher.unitOrder) : <code>number</code>
+    * [.blockSize](#BaseHasher.blockSize) : <code>number</code>
+    * [.getState()](#BaseHasher.getState) ⇒ <code>Object</code>
+    * [.setState(state)](#BaseHasher.setState) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+    * [.update(message)](#BaseHasher.update) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+    * [.process()](#BaseHasher.process)
 
 <a name="new_BaseHasher_new"></a>
 ### new BaseHasher(name, options)
@@ -192,16 +183,9 @@ Get new HashArray
 | name | <code>string</code> | 
 | options | <code>Object</code> | 
 
-<a name="BaseHasher.length"></a>
-### BaseHasher.length : <code>number</code>
-Length of message
-
-**Kind**: static property of <code>[BaseHasher](#BaseHasher)</code>  
-<a name="BaseHasher.state"></a>
-### BaseHasher.state : <code>Object</code>
-All algorithm variables that changed during process
-
-**Kind**: static property of <code>[BaseHasher](#BaseHasher)</code>  
+<a name="BaseHasher+state.options"></a>
+### baseHasher.state.options : <code>Object</code>
+**Kind**: instance property of <code>[BaseHasher](#BaseHasher)</code>  
 <a name="BaseHasher.unitSize"></a>
 ### BaseHasher.unitSize : <code>number</code>
 Size of unit in bytes (4 = 32 bits)
@@ -219,22 +203,6 @@ Bytes order in unit
 Size of block in units
 
 **Kind**: static property of <code>[BaseHasher](#BaseHasher)</code>  
-<a name="BaseHasher.processBlock"></a>
-### BaseHasher.processBlock(block)
-Process ready block
-
-**Kind**: static method of <code>[BaseHasher](#BaseHasher)</code>  
-
-| Param | Type |
-| --- | --- |
-| block | <code>Array.&lt;number&gt;</code> | 
-
-<a name="BaseHasher.finalize"></a>
-### BaseHasher.finalize() ⇒ <code>[HashArray](#HashArray)</code>
-Process last block and return hash
-
-**Kind**: static method of <code>[BaseHasher](#BaseHasher)</code>  
-**Returns**: <code>[HashArray](#HashArray)</code> - hash  
 <a name="BaseHasher.getState"></a>
 ### BaseHasher.getState() ⇒ <code>Object</code>
 Return current state
@@ -316,13 +284,9 @@ Collection of hashers
 **Kind**: global class  
 
 * [Hashers](#Hashers)
-  * [.hashers](#Hashers.hashers) : <code>Object</code>
   * [.add(name, hasher)](#Hashers.add)
   * [.add(name, options)](#Hashers.add) ⇒ <code>[HasherInterface](#HasherInterface)</code>
 
-<a name="Hashers.hashers"></a>
-### Hashers.hashers : <code>Object</code>
-**Kind**: static property of <code>[Hashers](#Hashers)</code>  
 <a name="Hashers.add"></a>
 ### Hashers.add(name, hasher)
 **Kind**: static method of <code>[Hashers](#Hashers)</code>  
@@ -330,7 +294,7 @@ Collection of hashers
 | Param | Type |
 | --- | --- |
 | name | <code>string</code> | 
-| hasher | <code>[BaseHasher](#BaseHasher)</code> | 
+| hasher | <code>[HasherInterface](#HasherInterface)</code> | 
 
 <a name="Hashers.add"></a>
 ### Hashers.add(name, options) ⇒ <code>[HasherInterface](#HasherInterface)</code>
@@ -466,9 +430,8 @@ Md2 hasher
     * [.constructor](#Md2+constructor)
     * [.piSubst](#Md2+piSubst) : <code>Array.&lt;number&gt;</code>
     * [.unitSize](#Md2+unitSize) : <code>number</code>
+    * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
-    * [.state.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-    * [.state.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
     * [.processBlock(block)](#Md2.processBlock)
     * [.finalize()](#Md2.finalize) ⇒ <code>[HashArray](#HashArray)</code>
 
@@ -487,16 +450,9 @@ Constants from Pi
 Size of unit = 1 byte
 
 **Kind**: instance property of <code>[Md2](#Md2)</code>  
-<a name="Md2.state.hash"></a>
-### Md2.state.hash : <code>Array.&lt;number&gt;</code>
-Hash state
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
-<a name="Md2.state.checksum"></a>
-### Md2.state.checksum : <code>Array.&lt;number&gt;</code>
-Checksum
-
-**Kind**: static property of <code>[Md2](#Md2)</code>  
+<a name="BaseHasher+state.options"></a>
+### md2.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
 <a name="Md2.processBlock"></a>
 ### Md2.processBlock(block)
 **Kind**: static method of <code>[Md2](#Md2)</code>  
@@ -514,32 +470,118 @@ Md4 hasher
 
 **Kind**: global class  
 **Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Implements:** <code>[HasherInterface](#HasherInterface)</code>  
 
 * [Md4](#Md4) ⇐ <code>[BaseHasher](#BaseHasher)</code>
-  * [.state](#Md4.state) : <code>Object</code>
-    * [.hash](#Md4.state.hash) : <code>Array.&lt;number&gt;</code>
-  * [.S](#Md4.S) : <code>Array.&lt;number&gt;</code>
+  * _instance_
+    * [.constructor](#Md4+constructor)
+    * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+  * _static_
+    * [.S](#Md4.S) : <code>Array.&lt;number&gt;</code>
 
-<a name="Md4.state"></a>
-### Md4.state : <code>Object</code>
-**Kind**: static property of <code>[Md4](#Md4)</code>  
-<a name="Md4.state.hash"></a>
-#### state.hash : <code>Array.&lt;number&gt;</code>
-Hash state
-
-**Kind**: static property of <code>[state](#Md4.state)</code>  
+<a name="Md4+constructor"></a>
+### md4.constructor
+**Kind**: instance class of <code>[Md4](#Md4)</code>  
+**Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.options"></a>
+### md4.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Md4](#Md4)</code>  
 <a name="Md4.S"></a>
 ### Md4.S : <code>Array.&lt;number&gt;</code>
 Transform constants
 
 **Kind**: static constant of <code>[Md4](#Md4)</code>  
-<a name="name"></a>
-## name : <code>string</code>
-Hasher name
+<a name="Md5"></a>
+## Md5 ⇐ <code>[BaseHasher](#BaseHasher)</code>
+Md5 hasher
 
-**Kind**: global variable  
-<a name="message"></a>
-## message : <code>Array.&lt;number&gt;</code>
-Message
+**Kind**: global class  
+**Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Implements:** <code>[HasherInterface](#HasherInterface)</code>  
 
-**Kind**: global variable  
+* [Md5](#Md5) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [.constructor](#Md5+constructor)
+  * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+
+<a name="Md5+constructor"></a>
+### md5.constructor
+**Kind**: instance class of <code>[Md5](#Md5)</code>  
+**Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.options"></a>
+### md5.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Md5](#Md5)</code>  
+<a name="Sha0"></a>
+## Sha0 ⇐ <code>[BaseHasher](#BaseHasher)</code>
+Sha0 hasher
+
+**Kind**: global class  
+**Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Implements:** <code>[HasherInterface](#HasherInterface)</code>  
+
+* [Sha0](#Sha0) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [.constructor](#Sha0+constructor)
+  * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+
+<a name="Sha0+constructor"></a>
+### sha0.constructor
+**Kind**: instance class of <code>[Sha0](#Sha0)</code>  
+**Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.options"></a>
+### sha0.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Sha0](#Sha0)</code>  
+<a name="Sha1"></a>
+## Sha1 ⇐ <code>[BaseHasher](#BaseHasher)</code>
+Sha1 hasher
+
+**Kind**: global class  
+**Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Implements:** <code>[HasherInterface](#HasherInterface)</code>  
+
+* [Sha1](#Sha1) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [.constructor](#Sha1+constructor)
+  * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+
+<a name="Sha1+constructor"></a>
+### sha1.constructor
+**Kind**: instance class of <code>[Sha1](#Sha1)</code>  
+**Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.options"></a>
+### sha1.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Sha1](#Sha1)</code>  
+<a name="Sha256"></a>
+## Sha256 ⇐ <code>[BaseHasher](#BaseHasher)</code>
+Sha256 hasher
+
+**Kind**: global class  
+**Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Implements:** <code>[HasherInterface](#HasherInterface)</code>  
+
+* [Sha256](#Sha256) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [new Sha256(name, options)](#new_Sha256_new)
+  * [.constructor](#Sha256+constructor)
+    * [new Sha256.prototype.constructor(name, options)](#new_Sha256+constructor_new)
+  * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+
+<a name="new_Sha256_new"></a>
+### new Sha256(name, options)
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="Sha256+constructor"></a>
+### sha256.constructor
+**Kind**: instance class of <code>[Sha256](#Sha256)</code>  
+**Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="new_Sha256+constructor_new"></a>
+#### new Sha256.prototype.constructor(name, options)
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="BaseHasher+state.options"></a>
+### sha256.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Sha256](#Sha256)</code>  
