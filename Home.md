@@ -260,7 +260,7 @@ Md2 hasher
   * _static_
     * [.state](#Md2.state) : <code>Object</code>
       * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-      * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
+    * [.state.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
     * [.processBlock(block)](#Md2.processBlock)
     * [.finalize()](#Md2.finalize)
 
@@ -278,21 +278,16 @@ Size of unit = 1 byte
 <a name="Md2.state"></a>
 ### Md2.state : <code>Object</code>
 **Kind**: static property of <code>[Md2](#Md2)</code>  
-
-  * [.state](#Md2.state) : <code>Object</code>
-    * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
-    * [.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
-
 <a name="Md2.state.hash"></a>
 #### state.hash : <code>Array.&lt;number&gt;</code>
 Hash state
 
 **Kind**: static property of <code>[state](#Md2.state)</code>  
 <a name="Md2.state.checksum"></a>
-#### state.checksum : <code>Array.&lt;number&gt;</code>
+### Md2.state.checksum : <code>Array.&lt;number&gt;</code>
 Checksum
 
-**Kind**: static property of <code>[state](#Md2.state)</code>  
+**Kind**: static property of <code>[Md2](#Md2)</code>  
 <a name="Md2.processBlock"></a>
 ### Md2.processBlock(block)
 **Kind**: static method of <code>[Md2](#Md2)</code>  
