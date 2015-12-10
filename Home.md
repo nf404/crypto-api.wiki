@@ -3,6 +3,9 @@
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
 <dd><p>Main class</p>
 </dd>
+<dt><a href="#BaseEncode">BaseEncode</a></dt>
+<dd><p>Encode HashArray</p>
+</dd>
 <dt><a href="#Hashers">Hashers</a></dt>
 <dd><p>Collection of hashers</p>
 </dd>
@@ -15,7 +18,7 @@
 <dt><a href="#HashArray">HashArray</a></dt>
 <dd><p>Array of hash bytes</p>
 </dd>
-<dt><a href="#Hex">Hex</a> ⇐ <code><a href="#new_EncodeInterface_new">EncodeInterface</a></code></dt>
+<dt><a href="#Hex">Hex</a> ⇐ <code><a href="#BaseEncode">BaseEncode</a></code></dt>
 <dd><p>Hex encode</p>
 </dd>
 <dt><a href="#Md2">Md2</a> ⇐ <code>HasherInterface</code></dt>
@@ -25,6 +28,33 @@
 <dd><p>Md4 hasher</p>
 </dd>
 </dl>
+<a name="EncodeInterface"></a>
+## EncodeInterface
+**Kind**: global interface  
+**Access:** public  
+
+* [EncodeInterface](#EncodeInterface)
+  * _instance_
+    * [.constructor](#EncodeInterface+constructor)
+      * [new EncodeInterface.prototype.constructor(hash)](#new_EncodeInterface+constructor_new)
+  * _static_
+    * [.stringify()](#EncodeInterface.stringify) ⇒ <code>string</code>
+
+<a name="EncodeInterface+constructor"></a>
+### encodeInterface.constructor
+**Kind**: instance class of <code>[EncodeInterface](#EncodeInterface)</code>  
+<a name="new_EncodeInterface+constructor_new"></a>
+#### new EncodeInterface.prototype.constructor(hash)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="EncodeInterface.stringify"></a>
+### EncodeInterface.stringify() ⇒ <code>string</code>
+Stringify hash
+
+**Kind**: static method of <code>[EncodeInterface](#EncodeInterface)</code>  
 <a name="CryptoApi"></a>
 ## CryptoApi
 Main class
@@ -40,7 +70,7 @@ Main class
     * [.Hashers](#CryptoApi.Hashers) : <code>[Hashers](#Hashers)</code>
     * [.Encodes](#CryptoApi.Encodes) : <code>[Encodes](#Encodes)</code>
     * [.Tools](#CryptoApi.Tools) : <code>[Tools](#Tools)</code>
-    * [.EncodeInterface](#CryptoApi.EncodeInterface) : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+    * [.BaseEncode](#CryptoApi.BaseEncode) : <code>[BaseEncode](#BaseEncode)</code>
     * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
     * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>HasherInterface</code>
     * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
@@ -65,8 +95,8 @@ Main class
 <a name="CryptoApi.Tools"></a>
 ### CryptoApi.Tools : <code>[Tools](#Tools)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
-<a name="CryptoApi.EncodeInterface"></a>
-### CryptoApi.EncodeInterface : <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+<a name="CryptoApi.BaseEncode"></a>
+### CryptoApi.BaseEncode : <code>[BaseEncode](#BaseEncode)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.hash"></a>
 ### CryptoApi.hash(algo, message, options) ⇒ <code>[HashArray](#HashArray)</code>
@@ -105,6 +135,57 @@ Get new HashArray
 | --- | --- |
 | hash | <code>Array.&lt;number&gt;</code> | 
 
+<a name="BaseEncode"></a>
+## BaseEncode
+Encode HashArray
+
+**Kind**: global class  
+
+* [BaseEncode](#BaseEncode)
+  * [new BaseEncode(hash)](#new_BaseEncode_new)
+  * _instance_
+    * [.constructor](#BaseEncode+constructor)
+      * [new BaseEncode.prototype.constructor(hash)](#new_BaseEncode+constructor_new)
+      * [.hash](#BaseEncode+constructor+hash) : <code>[HashArray](#HashArray)</code>
+  * _static_
+    * [.stringify()](#BaseEncode.stringify) ⇒ <code>string</code>
+
+<a name="new_BaseEncode_new"></a>
+### new BaseEncode(hash)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="BaseEncode+constructor"></a>
+### baseEncode.constructor
+**Kind**: instance class of <code>[BaseEncode](#BaseEncode)</code>  
+
+  * [.constructor](#BaseEncode+constructor)
+    * [new BaseEncode.prototype.constructor(hash)](#new_BaseEncode+constructor_new)
+    * [.hash](#BaseEncode+constructor+hash) : <code>[HashArray](#HashArray)</code>
+
+<a name="new_BaseEncode+constructor_new"></a>
+#### new BaseEncode.prototype.constructor(hash)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="BaseEncode+constructor+hash"></a>
+#### constructor.hash : <code>[HashArray](#HashArray)</code>
+**Kind**: instance property of <code>[constructor](#BaseEncode+constructor)</code>  
+**Properties**
+
+| Name |
+| --- |
+| hash | 
+
+<a name="BaseEncode.stringify"></a>
+### BaseEncode.stringify() ⇒ <code>string</code>
+Stringify hash
+
+**Kind**: static method of <code>[BaseEncode](#BaseEncode)</code>  
 <a name="Hashers"></a>
 ## Hashers
 Collection of hashers
@@ -146,7 +227,7 @@ Collection of encodes
 * [Encodes](#Encodes)
   * [.encodes](#Encodes.encodes) : <code>Object</code>
   * [.add(name, encode)](#Encodes.add)
-  * [.get(name, hash)](#Encodes.get) ⇒ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+  * [.get(name, hash)](#Encodes.get) ⇒ <code>[BaseEncode](#BaseEncode)</code>
 
 <a name="Encodes.encodes"></a>
 ### Encodes.encodes : <code>Object</code>
@@ -158,10 +239,10 @@ Collection of encodes
 | Param | Type |
 | --- | --- |
 | name | <code>string</code> | 
-| encode | <code>[EncodeInterface](#new_EncodeInterface_new)</code> | 
+| encode | <code>[BaseEncode](#BaseEncode)</code> | 
 
 <a name="Encodes.get"></a>
-### Encodes.get(name, hash) ⇒ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+### Encodes.get(name, hash) ⇒ <code>[BaseEncode](#BaseEncode)</code>
 **Kind**: static method of <code>[Encodes](#Encodes)</code>  
 
 | Param | Type |
@@ -206,12 +287,8 @@ Rotate x to n bits right
 Array of hash bytes
 
 **Kind**: global class  
+**Access:** public  
 **Instanceof**: <code>Array</code>  
-
-* [HashArray](#HashArray)
-  * [new HashArray(hash, Encodes)](#new_HashArray_new)
-  * [.stringify()](#HashArray.stringify) ⇒ <code>string</code>
-
 <a name="new_HashArray_new"></a>
 ### new HashArray(hash, Encodes)
 
@@ -220,24 +297,35 @@ Array of hash bytes
 | hash | <code>Array.&lt;number&gt;</code> | 
 | Encodes | <code>[Encodes](#Encodes)</code> | 
 
-<a name="HashArray.stringify"></a>
-### HashArray.stringify() ⇒ <code>string</code>
-Stringify hash
-
-**Kind**: static method of <code>[HashArray](#HashArray)</code>  
 <a name="Hex"></a>
-## Hex ⇐ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+## Hex ⇐ <code>[BaseEncode](#BaseEncode)</code>
 Hex encode
 
 **Kind**: global class  
-**Extends:** <code>[EncodeInterface](#new_EncodeInterface_new)</code>  
+**Extends:** <code>[BaseEncode](#BaseEncode)</code>  
+**Implements:** <code>[EncodeInterface](#EncodeInterface)</code>  
 
-* [Hex](#Hex) ⇐ <code>[EncodeInterface](#new_EncodeInterface_new)</code>
+* [Hex](#Hex) ⇐ <code>[BaseEncode](#BaseEncode)</code>
   * [new Hex(hash)](#new_Hex_new)
-  * [.stringify()](#Hex.stringify) ⇒ <code>string</code>
+  * _instance_
+    * [.constructor](#new_BaseEncode+constructor_new)
+      * [new BaseEncode.prototype.constructor(hash)](#new_Hex+constructor_new)
+  * _static_
+    * [.stringify()](#Hex.stringify) ⇒ <code>string</code>
 
 <a name="new_Hex_new"></a>
 ### new Hex(hash)
+
+| Param | Type |
+| --- | --- |
+| hash | <code>[HashArray](#HashArray)</code> | 
+
+<a name="new_BaseEncode+constructor_new"></a>
+### hex.constructor
+**Kind**: instance class of <code>[Hex](#Hex)</code>  
+**Implements:** <code>[constructor](#EncodeInterface+constructor)</code>  
+<a name="new_Hex+constructor_new"></a>
+#### new BaseEncode.prototype.constructor(hash)
 
 | Param | Type |
 | --- | --- |
