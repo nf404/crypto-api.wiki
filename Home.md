@@ -258,8 +258,7 @@ Md2 hasher
     * [.piSubst](#Md2+piSubst) : <code>Array.&lt;number&gt;</code>
     * [.unitSize](#Md2+unitSize) : <code>number</code>
   * _static_
-    * [.state](#Md2.state) : <code>Object</code>
-      * [.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
+    * [.state.hash](#Md2.state.hash) : <code>Array.&lt;number&gt;</code>
     * [.state.checksum](#Md2.state.checksum) : <code>Array.&lt;number&gt;</code>
     * [.processBlock(block)](#Md2.processBlock)
     * [.finalize()](#Md2.finalize)
@@ -275,14 +274,11 @@ Constants from Pi
 Size of unit = 1 byte
 
 **Kind**: instance property of <code>[Md2](#Md2)</code>  
-<a name="Md2.state"></a>
-### Md2.state : <code>Object</code>
-**Kind**: static property of <code>[Md2](#Md2)</code>  
 <a name="Md2.state.hash"></a>
-#### state.hash : <code>Array.&lt;number&gt;</code>
+### Md2.state.hash : <code>Array.&lt;number&gt;</code>
 Hash state
 
-**Kind**: static property of <code>[state](#Md2.state)</code>  
+**Kind**: static property of <code>[Md2](#Md2)</code>  
 <a name="Md2.state.checksum"></a>
 ### Md2.state.checksum : <code>Array.&lt;number&gt;</code>
 Checksum
