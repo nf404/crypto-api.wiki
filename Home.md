@@ -310,6 +310,22 @@ Md4 hasher
 
 **Kind**: global class  
 **Extends:** <code>HasherInterface</code>  
+
+* [Md4](#Md4) ⇐ <code>HasherInterface</code>
+  * [.state](#Md4.state) : <code>Object</code>
+    * [.hash](#Md4.state.hash) : <code>Array.&lt;number&gt;</code>
+  * [.S](#Md4.S) : <code>Array.&lt;number&gt;</code>
+
 <a name="Md4.state"></a>
 ### Md4.state : <code>Object</code>
 **Kind**: static property of <code>[Md4](#Md4)</code>  
+<a name="Md4.state.hash"></a>
+#### state.hash : <code>Array.&lt;number&gt;</code>
+Hash state
+
+**Kind**: static property of <code>[state](#Md4.state)</code>  
+<a name="Md4.S"></a>
+### Md4.S : <code>Array.&lt;number&gt;</code>
+Transform constants
+
+**Kind**: static constant of <code>[Md4](#Md4)</code>  
