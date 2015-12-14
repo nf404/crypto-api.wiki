@@ -1,7 +1,3 @@
-
-> crypto-api@0.4.0 docs /var/www/jail/var/www/netlocal-ru_md5/public_html/js/crypto-api
-> jsdoc2md lib/*.js
-
 ## Classes
 <dl>
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
