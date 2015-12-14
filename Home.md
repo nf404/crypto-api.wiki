@@ -1,9 +1,15 @@
+
+> crypto-api@0.4.0 docs /var/www/jail/var/www/netlocal-ru_md5/public_html/js/crypto-api
+> jsdoc2md lib/*.js
+
 ## Classes
 <dl>
 <dt><a href="#CryptoApi">CryptoApi</a></dt>
 <dd><p>Main class</p>
 </dd>
 <dt><a href="#BaseHasher">BaseHasher</a></dt>
+<dd></dd>
+<dt><a href="#BaseMac">BaseMac</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
 <dd></dd>
 <dt><a href="#BaseEncode">BaseEncode</a></dt>
 <dd><p>Encode HashArray</p>
@@ -13,6 +19,9 @@
 </dd>
 <dt><a href="#Encodes">Encodes</a></dt>
 <dd><p>Collection of encodes</p>
+</dd>
+<dt><a href="#Macs">Macs</a></dt>
+<dd><p>Collection of macs</p>
 </dd>
 <dt><a href="#Tools">Tools</a></dt>
 <dd><p>Helper with some methods</p>
@@ -41,6 +50,9 @@
 <dt><a href="#Sha256">Sha256</a> ⇐ <code><a href="#BaseHasher">BaseHasher</a></code></dt>
 <dd><p>Sha256 hasher</p>
 </dd>
+<dt><a href="#Hmac">Hmac</a> ⇐ <code><a href="#BaseMac">BaseMac</a></code></dt>
+<dd><p>HMAC</p>
+</dd>
 </dl>
 <a name="HasherInterface"></a>
 ## HasherInterface
@@ -52,6 +64,7 @@
     * [.constructor](#HasherInterface+constructor)
   * _static_
     * [.processBlock(block)](#HasherInterface.processBlock)
+    * [.update(message)](#HasherInterface.update) ⇒ <code>[HasherInterface](#HasherInterface)</code>
     * [.finalize()](#HasherInterface.finalize) ⇒ <code>[HashArray](#HashArray)</code>
 
 <a name="HasherInterface+constructor"></a>
@@ -67,11 +80,73 @@ Process ready block
 | --- | --- |
 | block | <code>Array.&lt;number&gt;</code> | 
 
+<a name="HasherInterface.update"></a>
+### HasherInterface.update(message) ⇒ <code>[HasherInterface](#HasherInterface)</code>
+Update message
+
+**Kind**: static method of <code>[HasherInterface](#HasherInterface)</code>  
+
+| Param | Type |
+| --- | --- |
+| message | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+
 <a name="HasherInterface.finalize"></a>
 ### HasherInterface.finalize() ⇒ <code>[HashArray](#HashArray)</code>
 Process last block and return hash
 
 **Kind**: static method of <code>[HasherInterface](#HasherInterface)</code>  
+**Returns**: <code>[HashArray](#HashArray)</code> - hash  
+<a name="MacInterface"></a>
+## MacInterface
+**Kind**: global interface  
+**Access:** public  
+
+* [MacInterface](#MacInterface)
+  * _instance_
+    * [.constructor](#MacInterface+constructor)
+      * [new MacInterface.prototype.constructor(key, hasher, options)](#new_MacInterface+constructor_new)
+  * _static_
+    * [.processBlock(block)](#MacInterface.processBlock)
+    * [.update(message)](#MacInterface.update) ⇒ <code>[MacInterface](#MacInterface)</code>
+    * [.finalize()](#MacInterface.finalize) ⇒ <code>[HashArray](#HashArray)</code>
+
+<a name="MacInterface+constructor"></a>
+### macInterface.constructor
+**Kind**: instance class of <code>[MacInterface](#MacInterface)</code>  
+<a name="new_MacInterface+constructor_new"></a>
+#### new MacInterface.prototype.constructor(key, hasher, options)
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+| hasher | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="MacInterface.processBlock"></a>
+### MacInterface.processBlock(block)
+Process ready block
+
+**Kind**: static method of <code>[MacInterface](#MacInterface)</code>  
+
+| Param | Type |
+| --- | --- |
+| block | <code>Array.&lt;number&gt;</code> | 
+
+<a name="MacInterface.update"></a>
+### MacInterface.update(message) ⇒ <code>[MacInterface](#MacInterface)</code>
+Update message
+
+**Kind**: static method of <code>[MacInterface](#MacInterface)</code>  
+
+| Param | Type |
+| --- | --- |
+| message | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+
+<a name="MacInterface.finalize"></a>
+### MacInterface.finalize() ⇒ <code>[HashArray](#HashArray)</code>
+Process last block and return hash
+
+**Kind**: static method of <code>[MacInterface](#MacInterface)</code>  
 **Returns**: <code>[HashArray](#HashArray)</code> - hash  
 <a name="EncodeInterface"></a>
 ## EncodeInterface
@@ -109,13 +184,18 @@ Main class
 
 * [CryptoApi](#CryptoApi)
   * [.BaseHasher](#CryptoApi.BaseHasher) : <code>[BaseHasher](#BaseHasher)</code>
+  * [.BaseMac](#CryptoApi.BaseMac) : <code>[BaseMac](#BaseMac)</code>
   * [.BaseEncode](#CryptoApi.BaseEncode) : <code>[BaseEncode](#BaseEncode)</code>
   * [.hash(algo, message, options)](#CryptoApi.hash) ⇒ <code>[HashArray](#HashArray)</code>
   * [.hasher(algo, options)](#CryptoApi.hasher) ⇒ <code>[HasherInterface](#HasherInterface)</code>
+  * [.mac(algo, key, hasher, options)](#CryptoApi.mac) ⇒ <code>[MacInterface](#MacInterface)</code>
   * [.hashArray(hash)](#CryptoApi.hashArray) ⇒ <code>[HashArray](#HashArray)</code>
 
 <a name="CryptoApi.BaseHasher"></a>
 ### CryptoApi.BaseHasher : <code>[BaseHasher](#BaseHasher)</code>
+**Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
+<a name="CryptoApi.BaseMac"></a>
+### CryptoApi.BaseMac : <code>[BaseMac](#BaseMac)</code>
 **Kind**: static property of <code>[CryptoApi](#CryptoApi)</code>  
 <a name="CryptoApi.BaseEncode"></a>
 ### CryptoApi.BaseEncode : <code>[BaseEncode](#BaseEncode)</code>
@@ -144,6 +224,20 @@ Get new Hasher object
 | Param | Type |
 | --- | --- |
 | algo | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="CryptoApi.mac"></a>
+### CryptoApi.mac(algo, key, hasher, options) ⇒ <code>[MacInterface](#MacInterface)</code>
+Get new MAC object
+
+**Kind**: static method of <code>[CryptoApi](#CryptoApi)</code>  
+**Access:** public  
+
+| Param | Type |
+| --- | --- |
+| algo | <code>string</code> | 
+| key | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+| hasher | <code>string</code> | 
 | options | <code>Object</code> | 
 
 <a name="CryptoApi.hashArray"></a>
@@ -233,6 +327,28 @@ Update message
 Process ready blocks
 
 **Kind**: static method of <code>[BaseHasher](#BaseHasher)</code>  
+<a name="BaseMac"></a>
+## BaseMac ⇐ <code>[BaseHasher](#BaseHasher)</code>
+**Kind**: global class  
+**Extends:** <code>[BaseHasher](#BaseHasher)</code>  
+**Access:** public  
+
+* [BaseMac](#BaseMac) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [new BaseMac(key, hasher, options)](#new_BaseMac_new)
+  * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+
+<a name="new_BaseMac_new"></a>
+### new BaseMac(key, hasher, options)
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+| hasher | <code>string</code> | 
+| options | <code>Object</code> | 
+
+<a name="BaseHasher+state.options"></a>
+### baseMac.state.options : <code>Object</code>
+**Kind**: instance property of <code>[BaseMac](#BaseMac)</code>  
 <a name="BaseEncode"></a>
 ## BaseEncode
 Encode HashArray
@@ -333,6 +449,36 @@ Collection of encodes
 | name | <code>string</code> | 
 | hash | <code>[HashArray](#HashArray)</code> | 
 
+<a name="Macs"></a>
+## Macs
+Collection of macs
+
+**Kind**: global class  
+
+* [Macs](#Macs)
+  * [.add(name, mac)](#Macs.add)
+  * [.get(name, key, hasher, options)](#Macs.get) ⇒ <code>[MacInterface](#MacInterface)</code>
+
+<a name="Macs.add"></a>
+### Macs.add(name, mac)
+**Kind**: static method of <code>[Macs](#Macs)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| mac | <code>[BaseMac](#BaseMac)</code> | 
+
+<a name="Macs.get"></a>
+### Macs.get(name, key, hasher, options) ⇒ <code>[MacInterface](#MacInterface)</code>
+**Kind**: static method of <code>[Macs](#Macs)</code>  
+
+| Param | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| key | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+| hasher | <code>string</code> | 
+| options | <code>Object</code> | 
+
 <a name="Tools"></a>
 ## Tools
 Helper with some methods
@@ -426,14 +572,26 @@ Md2 hasher
 **Implements:** <code>[HasherInterface](#HasherInterface)</code>  
 
 * [Md2](#Md2) ⇐ <code>[BaseHasher](#BaseHasher)</code>
+  * [new Hmac#constructor(key, hasher, options)](#new_Md2.Hmac+constructor)
   * _instance_
     * [.constructor](#Md2+constructor)
     * [.piSubst](#Md2+piSubst) : <code>Array.&lt;number&gt;</code>
     * [.unitSize](#Md2+unitSize) : <code>number</code>
+    * [.hasher](#Md2.Hmac+constructor+hasher) : <code>[HasherInterface](#HasherInterface)</code>
+    * [.key](#Md2.Hmac+constructor+key) : <code>Array.&lt;number&gt;</code>
     * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
     * [.processBlock(block)](#Md2.processBlock)
     * [.finalize()](#Md2.finalize) ⇒ <code>[HashArray](#HashArray)</code>
+
+<a name="new_Md2.Hmac+constructor"></a>
+### new Hmac#constructor(key, hasher, options)
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+| hasher | <code>string</code> | 
+| options | <code>Object</code> | 
 
 <a name="Md2+constructor"></a>
 ### md2.constructor
@@ -450,6 +608,26 @@ Constants from Pi
 Size of unit = 1 byte
 
 **Kind**: instance property of <code>[Md2](#Md2)</code>  
+<a name="Md2.Hmac+constructor+hasher"></a>
+### md2.hasher : <code>[HasherInterface](#HasherInterface)</code>
+Hasher instance
+
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
+**Properties**
+
+| Name |
+| --- |
+| hasher | 
+
+<a name="Md2.Hmac+constructor+key"></a>
+### md2.key : <code>Array.&lt;number&gt;</code>
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
+**Properties**
+
+| Name |
+| --- |
+| key | 
+
 <a name="BaseHasher+state.options"></a>
 ### md2.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Md2](#Md2)</code>  
@@ -585,3 +763,43 @@ Sha256 hasher
 <a name="BaseHasher+state.options"></a>
 ### sha256.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Sha256](#Sha256)</code>  
+<a name="Hmac"></a>
+## Hmac ⇐ <code>[BaseMac](#BaseMac)</code>
+HMAC
+
+**Kind**: global class  
+**Extends:** <code>[BaseMac](#BaseMac)</code>  
+**Implements:** <code>[MacInterface](#MacInterface)</code>  
+
+* [Hmac](#Hmac) ⇐ <code>[BaseMac](#BaseMac)</code>
+  * _instance_
+    * [.state.options](#BaseHasher+state.options) : <code>Object</code>
+  * _static_
+    * [.update(message)](#Hmac.update) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+    * [.processBlock(block)](#Hmac.processBlock)
+    * [.finalize()](#Hmac.finalize) ⇒ <code>[HashArray](#HashArray)</code>
+
+<a name="BaseHasher+state.options"></a>
+### hmac.state.options : <code>Object</code>
+**Kind**: instance property of <code>[Hmac](#Hmac)</code>  
+<a name="Hmac.update"></a>
+### Hmac.update(message) ⇒ <code>[BaseHasher](#BaseHasher)</code>
+Update message
+
+**Kind**: static method of <code>[Hmac](#Hmac)</code>  
+
+| Param | Type |
+| --- | --- |
+| message | <code>string</code> &#124; <code>Array.&lt;number&gt;</code> | 
+
+<a name="Hmac.processBlock"></a>
+### Hmac.processBlock(block)
+**Kind**: static method of <code>[Hmac](#Hmac)</code>  
+
+| Param | Type |
+| --- | --- |
+| block | <code>Array.&lt;number&gt;</code> | 
+
+<a name="Hmac.finalize"></a>
+### Hmac.finalize() ⇒ <code>[HashArray](#HashArray)</code>
+**Kind**: static method of <code>[Hmac](#Hmac)</code>  
