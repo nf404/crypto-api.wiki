@@ -255,6 +255,8 @@ Get new HashArray
 * [BaseHasher](#BaseHasher)
   * [new BaseHasher(name, options)](#new_BaseHasher_new)
   * _instance_
+    * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+    * [.state.length](#BaseHasher+state.length) : <code>number</code>
     * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
     * [.unitSize](#BaseHasher.unitSize) : <code>number</code>
@@ -273,6 +275,16 @@ Get new HashArray
 | name | <code>string</code> | 
 | options | <code>Object</code> | 
 
+<a name="BaseHasher+state.message"></a>
+### baseHasher.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[BaseHasher](#BaseHasher)</code>  
+<a name="BaseHasher+state.length"></a>
+### baseHasher.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[BaseHasher](#BaseHasher)</code>  
 <a name="BaseHasher+state.options"></a>
 ### baseHasher.state.options : <code>Object</code>
 **Kind**: instance property of <code>[BaseHasher](#BaseHasher)</code>  
@@ -331,6 +343,8 @@ Process ready blocks
 
 * [BaseMac](#BaseMac) ⇐ <code>[BaseHasher](#BaseHasher)</code>
   * [new BaseMac(key, hasher, options)](#new_BaseMac_new)
+  * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+  * [.state.length](#BaseHasher+state.length) : <code>number</code>
   * [.state.options](#BaseHasher+state.options) : <code>Object</code>
 
 <a name="new_BaseMac_new"></a>
@@ -342,6 +356,16 @@ Process ready blocks
 | hasher | <code>string</code> | 
 | options | <code>Object</code> | 
 
+<a name="BaseHasher+state.message"></a>
+### baseMac.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[BaseMac](#BaseMac)</code>  
+<a name="BaseHasher+state.length"></a>
+### baseMac.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[BaseMac](#BaseMac)</code>  
 <a name="BaseHasher+state.options"></a>
 ### baseMac.state.options : <code>Object</code>
 **Kind**: instance property of <code>[BaseMac](#BaseMac)</code>  
@@ -575,6 +599,8 @@ Md2 hasher
     * [.unitSize](#Md2+unitSize) : <code>number</code>
     * [.hasher](#Md2.Hmac+constructor+hasher) : <code>[HasherInterface](#HasherInterface)</code>
     * [.key](#Md2.Hmac+constructor+key) : <code>Array.&lt;number&gt;</code>
+    * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+    * [.state.length](#BaseHasher+state.length) : <code>number</code>
     * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
     * [.processBlock(block)](#Md2.processBlock)
@@ -624,6 +650,16 @@ Hasher instance
 | --- |
 | key | 
 
+<a name="BaseHasher+state.message"></a>
+### md2.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
+<a name="BaseHasher+state.length"></a>
+### md2.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Md2](#Md2)</code>  
 <a name="BaseHasher+state.options"></a>
 ### md2.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Md2](#Md2)</code>  
@@ -649,6 +685,8 @@ Md4 hasher
 * [Md4](#Md4) ⇐ <code>[BaseHasher](#BaseHasher)</code>
   * _instance_
     * [.constructor](#Md4+constructor)
+    * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+    * [.state.length](#BaseHasher+state.length) : <code>number</code>
     * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
     * [.S](#Md4.S) : <code>Array.&lt;number&gt;</code>
@@ -657,6 +695,16 @@ Md4 hasher
 ### md4.constructor
 **Kind**: instance class of <code>[Md4](#Md4)</code>  
 **Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.message"></a>
+### md4.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Md4](#Md4)</code>  
+<a name="BaseHasher+state.length"></a>
+### md4.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Md4](#Md4)</code>  
 <a name="BaseHasher+state.options"></a>
 ### md4.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Md4](#Md4)</code>  
@@ -675,12 +723,24 @@ Md5 hasher
 
 * [Md5](#Md5) ⇐ <code>[BaseHasher](#BaseHasher)</code>
   * [.constructor](#Md5+constructor)
+  * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+  * [.state.length](#BaseHasher+state.length) : <code>number</code>
   * [.state.options](#BaseHasher+state.options) : <code>Object</code>
 
 <a name="Md5+constructor"></a>
 ### md5.constructor
 **Kind**: instance class of <code>[Md5](#Md5)</code>  
 **Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.message"></a>
+### md5.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Md5](#Md5)</code>  
+<a name="BaseHasher+state.length"></a>
+### md5.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Md5](#Md5)</code>  
 <a name="BaseHasher+state.options"></a>
 ### md5.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Md5](#Md5)</code>  
@@ -694,12 +754,24 @@ Sha0 hasher
 
 * [Sha0](#Sha0) ⇐ <code>[BaseHasher](#BaseHasher)</code>
   * [.constructor](#Sha0+constructor)
+  * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+  * [.state.length](#BaseHasher+state.length) : <code>number</code>
   * [.state.options](#BaseHasher+state.options) : <code>Object</code>
 
 <a name="Sha0+constructor"></a>
 ### sha0.constructor
 **Kind**: instance class of <code>[Sha0](#Sha0)</code>  
 **Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.message"></a>
+### sha0.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Sha0](#Sha0)</code>  
+<a name="BaseHasher+state.length"></a>
+### sha0.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Sha0](#Sha0)</code>  
 <a name="BaseHasher+state.options"></a>
 ### sha0.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Sha0](#Sha0)</code>  
@@ -713,12 +785,24 @@ Sha1 hasher
 
 * [Sha1](#Sha1) ⇐ <code>[BaseHasher](#BaseHasher)</code>
   * [.constructor](#Sha1+constructor)
+  * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+  * [.state.length](#BaseHasher+state.length) : <code>number</code>
   * [.state.options](#BaseHasher+state.options) : <code>Object</code>
 
 <a name="Sha1+constructor"></a>
 ### sha1.constructor
 **Kind**: instance class of <code>[Sha1](#Sha1)</code>  
 **Implements:** <code>[constructor](#HasherInterface+constructor)</code>  
+<a name="BaseHasher+state.message"></a>
+### sha1.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Sha1](#Sha1)</code>  
+<a name="BaseHasher+state.length"></a>
+### sha1.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Sha1](#Sha1)</code>  
 <a name="BaseHasher+state.options"></a>
 ### sha1.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Sha1](#Sha1)</code>  
@@ -734,6 +818,8 @@ Sha256 hasher
   * [new Sha256(name, options)](#new_Sha256_new)
   * [.constructor](#Sha256+constructor)
     * [new Sha256.prototype.constructor(name, options)](#new_Sha256+constructor_new)
+  * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+  * [.state.length](#BaseHasher+state.length) : <code>number</code>
   * [.state.options](#BaseHasher+state.options) : <code>Object</code>
 
 <a name="new_Sha256_new"></a>
@@ -756,6 +842,16 @@ Sha256 hasher
 | name | <code>string</code> | 
 | options | <code>Object</code> | 
 
+<a name="BaseHasher+state.message"></a>
+### sha256.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Sha256](#Sha256)</code>  
+<a name="BaseHasher+state.length"></a>
+### sha256.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Sha256](#Sha256)</code>  
 <a name="BaseHasher+state.options"></a>
 ### sha256.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Sha256](#Sha256)</code>  
@@ -769,12 +865,24 @@ HMAC
 
 * [Hmac](#Hmac) ⇐ <code>[BaseMac](#BaseMac)</code>
   * _instance_
+    * [.state.message](#BaseHasher+state.message) : <code>Array.&lt;number&gt;</code>
+    * [.state.length](#BaseHasher+state.length) : <code>number</code>
     * [.state.options](#BaseHasher+state.options) : <code>Object</code>
   * _static_
     * [.update(message)](#Hmac.update) ⇒ <code>[BaseHasher](#BaseHasher)</code>
     * [.processBlock(block)](#Hmac.processBlock)
     * [.finalize()](#Hmac.finalize) ⇒ <code>[HashArray](#HashArray)</code>
 
+<a name="BaseHasher+state.message"></a>
+### hmac.state.message : <code>Array.&lt;number&gt;</code>
+Unprocessed Message
+
+**Kind**: instance property of <code>[Hmac](#Hmac)</code>  
+<a name="BaseHasher+state.length"></a>
+### hmac.state.length : <code>number</code>
+Length of message
+
+**Kind**: instance property of <code>[Hmac](#Hmac)</code>  
 <a name="BaseHasher+state.options"></a>
 ### hmac.state.options : <code>Object</code>
 **Kind**: instance property of <code>[Hmac](#Hmac)</code>  
